@@ -20,6 +20,10 @@ import { PRICING_TIERS, findTier } from "./pricing.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// Адреса нового застосунку (3 предмети, новий дизайн). Коли наступного разу змінюєш
+// застосунок і піднімаєш ?v=N в його index.html — онови те саме число і тут.
+const WEBAPP_URL = "https://grekis5552.github.io/history-of-Ukraine/ukraine-history-pro/?v=1";
+
 const app = express();
 app.use(express.json());
 app.use(
@@ -60,7 +64,21 @@ async function handleUpdate(update) {
     if (msg.text === "/start") {
       await sendMessage(
         chatId,
-        "Привіт! Це бот «Історія України · Тренажер НМТ».\n\nНатисни кнопку меню внизу, щоб відкрити тренажер, або напиши /premium, щоб дізнатись про повний доступ."
+        "👋 Привіт! Це <b>«Історія України · Тренажер НМТ»</b> — застосунок для підготовки до НМТ.\n\n" +
+          "Усередині:\n" +
+          "📚 Три предмети: історія України, математика, українська мова\n" +
+          "📝 Конспекти, флеш-картки й тести з кожної теми\n" +
+          "⏱ Режим іспиту з таймером\n" +
+          "🎯 Слабкі місця та аналіз помилок\n" +
+          "🏅 Досягнення за кожну пройдену тему\n\n" +
+          "Зараз усе повністю безкоштовно. Тисни кнопку нижче, щоб почати 👇",
+        {
+          reply_markup: {
+            inline_keyboard: [
+              [{ text: "🚀 Відкрити тренажер", web_app: { url: WEBAPP_URL } }],
+            ],
+          },
+        }
       );
       return;
     }

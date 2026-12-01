@@ -19,24 +19,24 @@
      перезавантажити файли, — зміна самої URL-адреси, зареєстрованої в @BotFather (Menu Button /
      Web App URL), бо Telegram кешує саме за повною URL-адресою сторінки. Тож після будь-якої
      видимої зміни:
-       1) підніми кожен "?v=N" нижче до одного й того самого нового N (зараз: v=1)
+       1) підніми кожен "?v=N" нижче до одного й того самого нового N (зараз: v=2)
        2) зайди в @BotFather → URL цього Mini App → зміни його так, щоб він теж закінчувався на
-          "?v=1" (те саме число, що й тут) — саме це реально скидає кеш Telegram, а не сам файл.
+          "?v=2" (те саме число, що й тут) — саме це реально скидає кеш Telegram, а не сам файл.
      Поки не зроблено крок 2, Telegram може й далі показувати старий дизайн навіть після повного
      закриття й повторного відкриття застосунку. -->
-<link rel="stylesheet" href="style.css?v=1" />
+<link rel="stylesheet" href="style.css?v=2" />
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <div id="app"></div>
 
-  <script src="questions.js?v=1"></script>
-  <script src="flashcards.js?v=1"></script>
-  <script src="conspects.js?v=1"></script>
-  <script src="math-data.js?v=1"></script>
-  <script src="ukr-data.js?v=1"></script>
-  <script src="subjects.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="questions.js?v=2"></script>
+  <script src="flashcards.js?v=2"></script>
+  <script src="conspects.js?v=2"></script>
+  <script src="math-data.js?v=2"></script>
+  <script src="ukr-data.js?v=2"></script>
+  <script src="subjects.js?v=2"></script>
+  <script src="app.js?v=2"></script>
   <script>
     // Базова інтеграція з Telegram Mini App: розгортаємо на весь екран і підлаштовуємо
     // колір шапки під наш темний дизайн. Якщо сторінку відкрито просто в браузері (не в

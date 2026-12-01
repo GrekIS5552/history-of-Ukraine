@@ -11,16 +11,16 @@ const EXAM_SECONDS = 15 * 60;
 const PASS_PCT = 70; // поріг для "досягнення" по темі
 
 const ICONS = {
-  trophy: `<svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 5H4v2a4 4 0 0 0 4 4M17 5h3v2a4 4 0 0 1-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 13v3m-3 4h6l-1-3h-4l-1 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
-  grad: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 4 2 9l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 11.5V17c0 1.5 3 3 6 3s6-1.5 6-3v-5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  layers: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3 3 8l9 5 9-5-9-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 13l9 5 9-5M3 17.5l9 5 9-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  flame: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 2s-5 5.5-5 10a5 5 0 0 0 10 0c0-1.2-.5-2-1-3 .3 1.8-1 2.5-1.5 1.5C14 8 12 6 12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
-  back: `<svg viewBox="0 0 24 24" fill="none"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  warn: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3 2 20h20L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4m0 3h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
-  arrow: `<svg viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  clock: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  share: `<svg viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5" r="2.4" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="2.4" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 10.8 15.8 6.4M8.2 13.2l7.6 4.4" stroke="currentColor" stroke-width="1.6"/></svg>`,
-  gear: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 13.5a7.4 7.4 0 0 0 0-3l1.9-1.3-1.5-2.6-2.2.8a7.4 7.4 0 0 0-2.6-1.5L14.6 3h-3l-.4 2.4a7.4 7.4 0 0 0-2.6 1.5l-2.2-.9-1.5 2.6L6.6 10a7.4 7.4 0 0 0 0 3l-1.9 1.4 1.5 2.6 2.2-.8a7.4 7.4 0 0 0 2.6 1.5l.4 2.3h3l.4-2.4a7.4 7.4 0 0 0 2.6-1.5l2.2.8 1.5-2.6-1.8-1.4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+  trophy: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 5H4v2a4 4 0 0 0 4 4M17 5h3v2a4 4 0 0 1-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M12 13v3m-3 4h6l-1-3h-4l-1 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  grad: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4 2 9l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 11.5V17c0 1.5 3 3 6 3s6-1.5 6-3v-5.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  layers: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 3 8l9 5 9-5-9-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 13l9 5 9-5M3 17.5l9 5 9-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  flame: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2s-5 5.5-5 10a5 5 0 0 0 10 0c0-1.2-.5-2-1-3 .3 1.8-1 2.5-1.5 1.5C14 8 12 6 12 2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+  back: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 5 8 12l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  warn: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 2 20h20L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v4m0 3h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+  arrow: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  clock: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  share: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="18" cy="5" r="2.4" stroke="currentColor" stroke-width="1.6"/><circle cx="6" cy="12" r="2.4" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="19" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 10.8 15.8 6.4M8.2 13.2l7.6 4.4" stroke="currentColor" stroke-width="1.6"/></svg>`,
+  gear: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M19.4 13.5a7.4 7.4 0 0 0 0-3l1.9-1.3-1.5-2.6-2.2.8a7.4 7.4 0 0 0-2.6-1.5L14.6 3h-3l-.4 2.4a7.4 7.4 0 0 0-2.6 1.5l-2.2-.9-1.5 2.6L6.6 10a7.4 7.4 0 0 0 0 3l-1.9 1.4 1.5 2.6 2.2-.8a7.4 7.4 0 0 0 2.6 1.5l.4 2.3h3l.4-2.4a7.4 7.4 0 0 0 2.6-1.5l2.2.8 1.5-2.6-1.8-1.4z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
 };
 
 const FACTS = [
@@ -408,6 +408,8 @@ function renderHome(subjectId) {
     <button class="btn btn-outline btn-block" onclick="go('history')">Історія проходжень</button>
     <div style="height:10px"></div>
     <button class="btn btn-outline btn-block" onclick="go('achievements',{subjectId:'${subject.id}'})">🏅 Досягнення</button>
+    <div style="height:10px"></div>
+    <button class="btn btn-outline btn-block" onclick="go('subjects')">${ICONS.back} Усі предмети</button>
   </div>`;
 
   countUp(document.getElementById("statRating"), ratingPctForSubject(subject), "%");
