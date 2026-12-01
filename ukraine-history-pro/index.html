@@ -3,21 +3,54 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<!-- Ask Telegram's / the browser's cache to always revalidate this page itself — без цього
+     кешована копія index.html й далі тягне СТАРІ номери ?v= нижче, тож саме лише підняття
+     номерів ще не допомагає, поки це сторінку теж не перезавантажено наново. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <title>Історія України · Тренажер НМТ Pro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" />
-<link rel="stylesheet" href="style.css" />
+<!-- ==== ВЕРСІЯ КЕШУ ====
+     Вбудований браузер Telegram кешує Mini App агресивніше за звичайний мобільний браузер і
+     часто ігнорує query-параметри на style.css/app.js тощо. Єдине, що надійно змушує Telegram
+     перезавантажити файли, — зміна самої URL-адреси, зареєстрованої в @BotFather (Menu Button /
+     Web App URL), бо Telegram кешує саме за повною URL-адресою сторінки. Тож після будь-якої
+     видимої зміни:
+       1) підніми кожен "?v=N" нижче до одного й того самого нового N (зараз: v=1)
+       2) зайди в @BotFather → URL цього Mini App → зміни його так, щоб він теж закінчувався на
+          "?v=1" (те саме число, що й тут) — саме це реально скидає кеш Telegram, а не сам файл.
+     Поки не зроблено крок 2, Telegram може й далі показувати старий дизайн навіть після повного
+     закриття й повторного відкриття застосунку. -->
+<link rel="stylesheet" href="style.css?v=1" />
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <div id="app"></div>
 
-  <script src="questions.js"></script>
-  <script src="flashcards.js"></script>
-  <script src="conspects.js"></script>
-  <script src="math-data.js"></script>
-  <script src="ukr-data.js"></script>
-  <script src="subjects.js"></script>
-  <script src="app.js"></script>
+  <script src="questions.js?v=1"></script>
+  <script src="flashcards.js?v=1"></script>
+  <script src="conspects.js?v=1"></script>
+  <script src="math-data.js?v=1"></script>
+  <script src="ukr-data.js?v=1"></script>
+  <script src="subjects.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+  <script>
+    // Базова інтеграція з Telegram Mini App: розгортаємо на весь екран і підлаштовуємо
+    // колір шапки під наш темний дизайн. Якщо сторінку відкрито просто в браузері (не в
+    // Telegram), window.Telegram відсутній — тому все обгорнуто в перевірку.
+    (function () {
+      var tg = window.Telegram && window.Telegram.WebApp;
+      if (!tg) return;
+      try {
+        tg.ready();
+        tg.expand();
+        if (tg.setHeaderColor) tg.setHeaderColor("#0b1220");
+        if (tg.setBackgroundColor) tg.setBackgroundColor("#0b1220");
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
