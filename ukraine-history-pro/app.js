@@ -97,6 +97,18 @@ function shuffle(arr) {
   return a;
 }
 function sample(arr, n) { return shuffle(arr).slice(0, Math.min(n, arr.length)); }
+// Перемішує варіанти відповіді конкретного питання і перераховує індекс правильної
+// відповіді. Без цього правильна відповідь завжди стоїть там, де вона записана в базі
+// (а в базі питань вона здебільшого записана першою) — і учень просто запам'ятовує,
+// що правильний варіант майже завжди "А", замість того щоб знати матеріал.
+function shuffleQuestionOptions(q) {
+  const order = shuffle(q.options.map((_, i) => i));
+  return {
+    ...q,
+    options: order.map((i) => q.options[i]),
+    correct: order.indexOf(q.correct),
+  };
+}
 function escapeHtml(str) {
   const div = document.createElement("div");
   div.textContent = str == null ? "" : String(str);
@@ -537,7 +549,7 @@ function flashMark(topicId, cardIdx, known) {
 function startQuiz(topicId) {
   const t = topicById(topicId);
   const subject = subjectOfTopic(topicId);
-  const qs = sample(t.questions, QUIZ_SIZE).map((q) => ({ ...q, topicId, topicTitle: t.title }));
+  const qs = sample(t.questions, QUIZ_SIZE).map((q) => shuffleQuestionOptions({ ...q, topicId, topicTitle: t.title }));
   session = { mode: "topic", subjectId: subject.id, topicId, topicTitle: t.title, questions: qs, index: 0, score: 0, answered: false, mistakes: [] };
   go("quiz");
 }
@@ -638,7 +650,7 @@ function startExam(subjectId) {
   const subject = subjectById(subjectId);
   const all = [];
   subject.topics.forEach((t) => t.questions.forEach((q) => all.push({ ...q, topicId: t.id, topicTitle: t.title })));
-  const qs = sample(all, EXAM_SIZE);
+  const qs = sample(all, EXAM_SIZE).map((q) => shuffleQuestionOptions(q));
   session = { mode: "exam", subjectId: subject.id, questions: qs, index: 0, score: 0, answered: false, mistakes: [] };
   examSecondsLeft = EXAM_SECONDS;
   go("quiz");
