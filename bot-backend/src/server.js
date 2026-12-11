@@ -22,7 +22,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Адреса нового застосунку (3 предмети, новий дизайн). Коли наступного разу змінюєш
 // застосунок і піднімаєш ?v=N в його index.html — онови те саме число і тут.
-const WEBAPP_URL = "https://grekis5552.github.io/history-of-Ukraine/ukraine-history-pro/?v=5";
+const WEBAPP_URL = "https://grekis5552.github.io/history-of-Ukraine/ukraine-history-pro/?v=6";
 
 const app = express();
 app.use(express.json());
